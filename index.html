@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="Private sample website previews built by The Website Showroom.">
+    <meta name="theme-color" content="#F6F3EE">
+    <title>Client Website Previews | The Website Showroom</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --navy: #0F2537;
+        --copper: #D96B27;
+        --copper-ink: #8C4516;
+        --paper: #F6F3EE;
+        --ink: #1C2B38;
+        --muted: #3E4E5C;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+      }
+
+      body {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        background:
+          radial-gradient(900px 420px at 100% 0%, rgba(217, 107, 39, 0.14), transparent 60%),
+          var(--paper);
+        color: var(--ink);
+        font-family: Inter, "Segoe UI", sans-serif;
+        font-size: 1.0625rem;
+        line-height: 1.6;
+      }
+
+      .frame {
+        width: min(680px, calc(100% - 40px));
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        padding: 28px 0 32px;
+      }
+
+      .brand {
+        margin: 0;
+        font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+        font-size: 0.95rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: var(--navy);
+      }
+
+      main {
+        margin-block: auto;
+        padding: 48px 0;
+      }
+
+      .rule {
+        width: 48px;
+        height: 3px;
+        margin: 0 0 22px;
+        border: 0;
+        background: var(--copper);
+      }
+
+      h1 {
+        margin: 0;
+        max-width: 11ch;
+        font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+        font-size: clamp(2.5rem, 7vw, 4.25rem);
+        font-weight: 700;
+        letter-spacing: -0.045em;
+        line-height: 0.98;
+        color: var(--navy);
+      }
+
+      .lede {
+        margin: 22px 0 0;
+        max-width: 38rem;
+        color: var(--muted);
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 28px;
+        min-height: 52px;
+        padding: 0 22px;
+        border-radius: 999px;
+        background: var(--navy);
+        color: #fff;
+        font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+        font-size: 1rem;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        text-decoration: none;
+      }
+
+      .button:hover {
+        background: #1A3A52;
+      }
+
+      .button svg {
+        width: 18px;
+        height: 18px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--copper);
+        outline-offset: 3px;
+      }
+
+      footer {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.875rem;
+      }
+
+      @media (min-width: 900px) {
+        .frame {
+          width: min(720px, calc(100% - 160px));
+          margin-right: auto;
+          margin-left: max(80px, calc((100% - 1120px) / 2));
+          padding-top: 36px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="frame">
+      <p class="brand">The Website Showroom</p>
+      <main>
+        <hr class="rule">
+        <h1>Client Website Previews</h1>
+        <p class="lede">This subdomain hosts private sample previews built by The Website Showroom. Each preview is shared directly with the business it was designed for, and is not listed on this page.</p>
+        <a class="button" href="https://thewebsiteshowroom.co.uk">
+          Visit The Website Showroom
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M4 10h12M11 5l5 5-5 5"></path>
+          </svg>
+        </a>
+      </main>
+      <footer>
+        <p>The Website Showroom Ltd</p>
+      </footer>
+    </div>
+  </body>
+</html>
