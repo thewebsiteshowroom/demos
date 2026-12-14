@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" role="img" aria-label="Archer Door Systems logo">
+<g fill="#111" stroke="#111" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="112" cy="84" r="19" stroke="none"/>
+<path d="M96 108 L124 108 L128 128 L118 205 L88 205 L90 128 Z" stroke-width="6"/>
+<path d="M100 205 L124 322" stroke-width="20" fill="none"/>
+<path d="M98 205 L72 322" stroke-width="20" fill="none"/>
+<path d="M124 324 L154 324" stroke-width="12" fill="none"/>
+<path d="M70 324 L98 324" stroke-width="12" fill="none"/>
+<path d="M116 122 L262 133" stroke-width="10" fill="none"/>
+<path d="M98 122 L52 132 L110 102" stroke-width="10" fill="none"/>
+<path d="M112 135 L340 135.5" stroke-width="4" fill="none"/>
+<path d="M360 135.5 L332 125 L338 135.5 L332 146 Z" stroke-width="1"/>
+<path d="M262 103 L262 168" stroke-width="12" fill="none"/>
+<path d="M262 103 Q352 100 352 135.5 Q352 171 262 168" stroke-width="12" fill="none"/>
+<path d="M262 103 C262 66 290 44 332 24" stroke-width="9" fill="none"/>
+</g>
+<g fill="#111" font-family="Georgia,'Times New Roman',serif" font-weight="700">
+<text x="340" y="64" font-size="52" textLength="350" lengthAdjust="spacing">ARCHER</text>
+<text x="382" y="170" font-size="100" textLength="308" lengthAdjust="spacing">OORS</text>
+</g>
+<text x="360" y="382" font-family="Arial,Helvetica,sans-serif" font-size="36" font-weight="500" fill="#3a9d4f" text-anchor="middle">Archer Door Systems</text>
+</svg>
