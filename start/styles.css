@@ -300,3 +300,7 @@ input.invalid:focus, textarea.invalid:focus {
   .reassure { margin-top: 10px; line-height: 1.45; }
   .footer { padding-bottom: 8px; }
 }
+
+.intro-more a { color: var(--navy); text-decoration: underline; text-underline-offset: 3px; }
+.intro-more a:hover { text-decoration-thickness: 2px; }
+.intro-more a:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
