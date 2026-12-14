@@ -94,7 +94,7 @@ p{margin:0 0 1em}
   .nav-toggle{display:none}
   .site-nav{display:flex;position:static;flex-direction:row;align-items:center;gap:26px;border:0;padding:0;background:none}
   .site-nav a.btn{margin:0}
-  .cards{grid-template-columns:repeat(3,1fr)}
+  .cards{grid-template-columns:repeat(2,1fr)}
   .strip-grid{grid-template-columns:repeat(4,1fr)}
   .about-grid{grid-template-columns:1.3fr 1fr;align-items:start}
   .why{grid-template-columns:repeat(2,1fr)}
@@ -103,5 +103,5 @@ p{margin:0 0 1em}
   .section{padding:88px 0}
   .hero{padding-top:64px}
 }
-@media(min-width:1100px){.why{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:1100px){.why{grid-template-columns:repeat(4,1fr)}.cards{grid-template-columns:repeat(4,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
