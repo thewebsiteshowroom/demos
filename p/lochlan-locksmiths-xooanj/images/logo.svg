@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 170" role="img" aria-label="Lochlan Locksmiths – Fire &amp; Security Services">
+<g font-family="'Arial Narrow','Helvetica Neue',Arial,sans-serif" font-weight="800" letter-spacing="6">
+<text x="10" y="62" font-size="60" fill="#3d4540" textLength="380" lengthAdjust="spacing">L<tspan fill="#e0a23a">O</tspan>CHLAN</text>
+<text x="10" y="126" font-size="60" fill="#e0a23a" textLength="440" lengthAdjust="spacing">L<tspan fill="#3d4540">O</tspan>CKSMITHS</text>
+</g>
+<g transform="translate(62 17)" fill="none" stroke="#3d4540" stroke-width="4" stroke-linecap="round">
+<path d="M6 16 V11 a8 8 0 0 1 16 0 V16"/>
+<rect x="2" y="16" width="24" height="19" rx="3" fill="#e0a23a" stroke="#3d4540"/>
+<circle cx="14" cy="24" r="2.5" fill="#3d4540" stroke="none"/>
+<path d="M14 26 v4" stroke="#3d4540" stroke-width="3"/>
+</g>
+<rect x="10" y="140" width="290" height="24" rx="2" fill="#e0a23a"/>
+<text x="20" y="157.5" font-family="'Arial Narrow','Helvetica Neue',Arial,sans-serif" font-weight="700" font-size="15" letter-spacing="3" fill="#2b312d">FIRE &amp; SECURITY SERVICES</text>
+</svg>
