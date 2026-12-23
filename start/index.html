@@ -56,18 +56,18 @@
   <header class="topbar">
     <a class="brand" href="https://thewebsiteshowroom.co.uk" aria-label="The Website Showroom home">
       <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 32 32" width="28" height="28"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M9 16.5l4.5 4.5L23 11.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>svg>
-      </span>span>
+        <svg viewBox="0 0 32 32" width="28" height="28"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M9 16.5l4.5 4.5L23 11.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
       <span>The Website Showroom</span>
-    </a>a>
-  </header>header>
+    </a>
+  </header>
 
   <main class="page">
     <section class="card" aria-labelledby="form-title" id="form-card">
-      <p class="eyebrow">Free website preview</p>p>
-      <h1 id="form-title">Build a site for me</h1>h1>
-      <p class="sub">Tell us a little about your business. We'll put together a custom website preview and reach out personally before you spend a penny.</p>p>
-      <p class="sub intro-more">We build a free sample website around your business first, so you can see it before you decide. If you go ahead, we can host the site and look after it for you. Find out more about <a href="https://thewebsiteshowroom.co.uk/">The Website Showroom</a>a>.</p>p>
+      <p class="eyebrow">Free website preview</p>
+      <h1 id="form-title">Build a site for me</h1>
+      <p class="sub">Tell us a little about your business. We'll put together a custom website preview and reach out personally before you spend a penny.</p>
+      <p class="sub intro-more">We build a free sample website around your business first, so you can see it before you decide. If you go ahead, we can host the site and look after it for you. Find out more about <a href="https://thewebsiteshowroom.co.uk/">The Website Showroom</a>.</p>
 
       <form id="start-form" action="https://formsubmit.co/clearsandpiper11+site-request@mail.grokbot.com" method="POST" novalidate>
         <input type="hidden" name="_subject" value="New &quot;Build a site for me&quot; request">
@@ -78,7 +78,108 @@
         <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 
         <div class="field">
-          <label for="name">Your name</label>label>
+          <label for="name">Your name</label>
           <input id="name" name="name" type="text" required autocomplete="name"
-   </span></body></title></head>
+                 placeholder="Alex Smith" maxlength="100"
+                 aria-describedby="name-error">
+          <p class="error" id="name-error" hidden>Please enter your name.</p>
+        </div>
 
+        <div class="field">
+          <label for="contact">Best way to reach you</label>
+          <input id="contact" name="contact" type="text" required
+                 placeholder="Email, phone, or WhatsApp" maxlength="200"
+                 aria-describedby="contact-error">
+          <p class="error" id="contact-error" hidden>Please add an email, phone, or WhatsApp so we can reach you.</p>
+        </div>
+
+        <div class="field">
+          <label for="business_name">Business name <span class="optional">(optional)</span></label>
+          <input id="business_name" name="business_name" type="text" autocomplete="organization"
+                 placeholder="Optional if you're just getting started" maxlength="150">
+        </div>
+
+        <div class="field">
+          <label for="description">What does your business do?</label>
+          <textarea id="description" name="description" rows="3" required maxlength="1000"
+                    placeholder="A sentence or two is plenty—what you offer and who you help."
+                    aria-describedby="description-error"></textarea>
+          <p class="error" id="description-error" hidden>Please tell us a little about what your business does.</p>
+        </div>
+
+        <button class="submit" type="submit">Request my free preview</button>
+        <p class="form-status" id="form-status" role="status" aria-live="polite" hidden></p>
+        <p class="reassure"><span class="nowrap">Takes 30 seconds</span> <span class="dot" aria-hidden="true">·</span> <span class="nowrap">No obligation</span> <span class="dot" aria-hidden="true">·</span> <span class="nowrap">We'll message you personally</span></p>
+      </form>
+    </section>
+
+    <section class="card thanks" aria-labelledby="thanks-title" id="thanks-card" hidden>
+      <div class="thanks-icon" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="56" height="56"><circle cx="24" cy="24" r="24" fill="#e6f6ee"/><path d="M14 24.5l7 7L34 17.5" fill="none" stroke="#15803d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <h1 id="thanks-title" tabindex="-1">Got it!</h1>
+      <p class="sub">We're on it and will reach out to you personally soon.</p>
+      <a class="back-link" href="https://thewebsiteshowroom.co.uk">Visit The Website Showroom</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a href="https://thewebsiteshowroom.co.uk">thewebsiteshowroom.co.uk</a>
+  </footer>
+
+  <script>
+    (function () {
+      var formCard = document.getElementById('form-card');
+      var thanksCard = document.getElementById('thanks-card');
+
+      // Confirmation state after a successful submit redirect (?sent=1)
+      var params = new URLSearchParams(window.location.search);
+      if (params.get('sent') === '1') {
+        formCard.hidden = true;
+        thanksCard.hidden = false;
+        var t = document.getElementById('thanks-title');
+        if (t) t.focus({ preventScroll: true });
+        return;
+      }
+
+      var form = document.getElementById('start-form');
+      var status = document.getElementById('form-status');
+      var required = ['name', 'contact', 'description'];
+
+      function validateField(el) {
+        var ok = el.value.trim().length > 0;
+        var err = document.getElementById(el.id + '-error');
+        el.setAttribute('aria-invalid', ok ? 'false' : 'true');
+        el.classList.toggle('invalid', !ok);
+        if (err) err.hidden = ok;
+        return ok;
+      }
+
+      required.forEach(function (id) {
+        var el = document.getElementById(id);
+        // Instant validation once the user has interacted with the field
+        el.addEventListener('blur', function () { if (el.dataset.touched) validateField(el); });
+        el.addEventListener('input', function () {
+          el.dataset.touched = '1';
+          if (el.classList.contains('invalid')) validateField(el);
+        });
+      });
+
+      form.addEventListener('submit', function (e) {
+        var firstBad = null;
+        required.forEach(function (id) {
+          var el = document.getElementById(id);
+          el.dataset.touched = '1';
+          if (!validateField(el) && !firstBad) firstBad = el;
+        });
+        if (firstBad) {
+          e.preventDefault();
+          firstBad.focus();
+          return;
+        }
+
+      });
+    })();
+  </script>
+</body>
+</html>
