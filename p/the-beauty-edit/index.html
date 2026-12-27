@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>The Beauty Edit — Everyday beauty, curated for you</title>
+  <meta name="description" content="The Beauty Edit is an independent beauty guide run alongside Rachel Williams's official Avon UK store. Discover fragrance, skincare and make-up picks, then order on Rachel's store.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23B86B77'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='30' fill='%23FAF7F4' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #FAF7F4;
+      --blush: #F3E8E9;
+      --rose: #B86B77;
+      --rose-dark: #8E4E5A;
+      --ink: #1F1D1C;
+      --muted: #5E5754;
+      --line: #E7DDD8;
+      --card: #FFFFFF;
+      --serif: "Playfair Display", Georgia, "Times New Roman", serif;
+      --sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --shadow: 0 10px 30px rgba(31, 29, 28, 0.06);
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: var(--rose-dark); }
+    a:focus-visible, button:focus-visible, input:focus-visible {
+      outline: 3px solid var(--rose);
+      outline-offset: 3px;
+    }
+    .skip {
+      position: absolute; left: -999px; top: 0;
+      background: var(--ink); color: #fff; padding: 8px 12px; z-index: 100;
+    }
+    .skip:focus { left: 8px; top: 8px; }
+    .wrap { width: min(1120px, calc(100% - 32px)); margin-inline: auto; }
+    .disclosure {
+      background: var(--ink);
+      color: #F7F1EE;
+      font-size: 0.78rem;
+      letter-spacing: 0.01em;
+      text-align: center;
+      padding: 8px 14px;
+      line-height: 1.45;
+    }
+    .site-header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(250, 247, 244, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; min-height: 68px;
+    }
+    .logo {
+      font-family: var(--serif);
+      font-size: 1.35rem;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+    .logo span { color: var(--rose); font-style: italic; }
+    .nav-links { display: none; align-items: center; gap: 22px; }
+    .nav-links a { color: var(--ink); text-decoration: none; font-size: 0.95rem; font-weight: 500; }
+    .nav-links a:hover { color: var(--rose-dark); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      gap: 8px; text-decoration: none; border: 0; cursor: pointer;
+      border-radius: 999px; padding: 12px 20px;
+      font: 600 0.95rem/1 var(--sans);
+      transition: transform .15s ease, background .15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--rose); color: #fff; }
+    .btn-primary:hover { background: var(--rose-dark); }
+    .btn-ghost { background: transparent; color: var(--ink); border: 1px solid #D9CBC6; }
+    .btn-ghost:hover { border-color: var(--rose); color: var(--rose-dark); }
+    .btn-small { padding: 10px 16px; font-size: 0.88rem; }
+    .menu-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 44px; height: 44px; border-radius: 12px;
+      border: 1px solid var(--line); background: #fff; cursor: pointer;
+    }
+    .menu-btn span, .menu-btn span::before, .menu-btn span::after {
+      display: block; width: 18px; height: 2px; background: var(--ink); position: relative;
+    }
+    .menu-btn span::before, .menu-btn span::after { content: ""; position: absolute; left: 0; }
+    .menu-btn span::before { top: -6px; }
+    .menu-btn span::after { top: 6px; }
+    .mobile-panel {
+      display: none; border-top: 1px solid var(--line); padding: 8px 0 16px;
+    }
+    .mobile-panel.open { display: block; }
+    .mobile-panel a {
+      display: block; padding: 12px 0; color: var(--ink); text-decoration: none; font-weight: 500;
+    }
+    .hero { padding: 28px 0 12px; }
+    .hero-grid { display: grid; gap: 28px; align-items: center; }
+    .eyebrow {
+      display: inline-block;
+      color: var(--rose-dark);
+      background: var(--blush);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.15; margin: 0; }
+    h1 { font-size: clamp(2.3rem, 8vw, 4.2rem); margin: 14px 0 14px; letter-spacing: -0.02em; }
+    h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); }
+    h3 { font-size: 1.35rem; }
+    .lede { color: var(--muted); font-size: 1.05rem; max-width: 38rem; margin: 0 0 22px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .hero-media {
+      border-radius: 24px; overflow: hidden; box-shadow: var(--shadow);
+      background: var(--blush);
+    }
+    .hero-media img { width: 100%; aspect-ratio: 16/9; object-fit: cover; }
+    .section { padding: 56px 0; }
+    .section-head { display: flex; flex-direction: column; gap: 8px; margin-bottom: 26px; max-width: 40rem; }
+    .section-head p { margin: 0; color: var(--muted); }
+    .kicker { color: var(--rose-dark); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin: 0; }
+    .steps {
+      display: grid; gap: 14px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .step { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: start; padding: 8px; }
+    .num {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: var(--blush); color: var(--rose-dark);
+      display: grid; place-items: center;
+      font-family: var(--serif); font-size: 1.15rem;
+    }
+    .step h3 { font-size: 1.15rem; margin-bottom: 4px; }
+    .step p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+    .cards-3, .guides, .picks { display: grid; gap: 18px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex; flex-direction: column;
+    }
+    .pick[hidden] { display: none; }
+    .card img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+    .card-body { padding: 18px 18px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .card-body p { margin: 0; color: var(--muted); }
+    .card-link { margin-top: auto; font-weight: 600; text-decoration: none; color: var(--rose-dark); }
+    .card-link:hover { text-decoration: underline; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .filter {
+      border: 1px solid var(--line); background: #fff; color: var(--ink);
+      border-radius: 999px; padding: 9px 16px; cursor: pointer;
+      font: 600 0.9rem/1 var(--sans);
+    }
+    .filter[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .pick { padding: 20px; }
+    .pick .tag {
+      align-self: flex-start;
+      font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--rose-dark); background: var(--blush); border-radius: 999px; padding: 4px 10px;
+    }
+    .price-note { font-size: 0.92rem; color: var(--ink) !important; font-weight: 500; }
+    .pick .btn { margin-top: 8px; align-self: flex-start; }
+    .guide { padding: 22px; min-height: 100%; }
+    .guide .meta { font-size: 0.8rem; color: var(--rose-dark); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+    .about {
+      display: grid; gap: 22px;
+      background: linear-gradient(180deg, #fff, var(--blush));
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 24px;
+    }
+    .about p { color: var(--muted); }
+    .monogram {
+      width: 84px; height: 84px; border-radius: 50%;
+      background: var(--rose); color: #fff;
+      display: grid; place-items: center;
+      font-family: var(--serif); font-size: 1.8rem;
+    }
+    .signup {
+      background: var(--ink); color: #F8F3F1;
+      border-radius: 24px; padding: 28px 22px;
+    }
+    .signup h2 { color: #fff; }
+    .signup p { color: #E7DDD8; }
+    .signup form { display: grid; gap: 12px; margin-top: 16px; }
+    .field label { display: block; font-size: 0.9rem; margin-bottom: 6px; }
+    .field input[type="email"] {
+      width: 100%; border: 0; border-radius: 12px; padding: 13px 14px;
+      font: 400 1rem var(--sans); background: #fff; color: var(--ink);
+    }
+    .consent { display: flex; gap: 10px; align-items: flex-start; font-size: 0.88rem; color: #E7DDD8; }
+    .consent input { margin-top: 4px; width: 18px; height: 18px; accent-color: var(--rose); }
+    .signup .btn-primary { justify-self: start; background: #F3E8E9; color: var(--ink); }
+    .form-note { font-size: 0.85rem; color: #D9CBC6 !important; margin: 0; }
+    .confirm {
+      display: none; margin-top: 12px; background: rgba(243, 232, 233, 0.12);
+      border: 1px solid rgba(243, 232, 233, 0.35); border-radius: 12px; padding: 12px 14px;
+    }
+    .confirm.show { display: block; }
+    footer { border-top: 1px solid var(--line); padding: 36px 0 28px; }
+    .foot-grid { display: grid; gap: 22px; }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+    .foot-links a { color: var(--ink); text-decoration: none; }
+    .foot-links a:hover { color: var(--rose-dark); }
+    .fine { color: var(--muted); font-size: 0.9rem; }
+    .credit { margin-top: 18px; font-size: 0.88rem; color: var(--muted); }
+    @media (min-width: 760px) {
+      .menu-btn, .mobile-panel { display: none !important; }
+      .nav-links { display: flex; }
+      .hero { padding: 48px 0 20px; }
+      .hero-grid { grid-template-columns: 1.05fr 0.95fr; gap: 40px; }
+      .steps { grid-template-columns: repeat(3, 1fr); padding: 22px; }
+      .cards-3, .guides { grid-template-columns: repeat(3, 1fr); }
+      .picks { grid-template-columns: repeat(2, 1fr); }
+      .about { grid-template-columns: auto 1fr; align-items: start; padding: 36px; }
+      .foot-grid { grid-template-columns: 1.4fr 1fr; }
+      .signup { padding: 40px; }
+      .signup form { grid-template-columns: 1fr auto; align-items: end; }
+      .consent, .form-note, .confirm { grid-column: 1 / -1; }
+    }
+    @media (min-width: 1040px) {
+      .picks { grid-template-columns: repeat(4, 1fr); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .btn { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="disclosure">Independently operated · Not the official Avon website · Orders are completed on Rachel Williams's official Avon UK store</div>
+
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="logo" href="#top">The Beauty <span>Edit</span></a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#categories">Categories</a>
+        <a href="#picks">Curated Picks</a>
+        <a href="#guides">Beauty Guides</a>
+        <a href="#rachel">About Rachel</a>
+        <a class="btn btn-primary btn-small" href="https://www.shopwithmyrep.co.uk/avon/rachel" target="_blank" rel="noopener noreferrer">Shop Avon Store</a>
+      </nav>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><span></span></button>
+    </div>
+    <div class="wrap mobile-panel" id="mobile-menu">
+      <a href="#categories">Categories</a>
+      <a href="#picks">Curated Picks</a>
+      <a href="#guides">Beauty Guides</a>
+      <a href="#rachel">About Rachel</a>
+      <a class="btn btn-primary" href="https://www.shopwithmyrep.co.uk/avon/rachel" target="_blank" rel="noopener noreferrer">Shop Avon Store</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow">Independent beauty guide</span>
+          <h1>Everyday beauty, curated for you</h1>
+          <p class="lede">Discover fragrance, skincare and make-up favourites here, then check out securely on Rachel Williams's official Avon UK store, where Avon handles UK delivery and returns. Every shop link on this page opens her store, so your order stays with Rachel.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://www.shopwithmyrep.co.uk/avon/rachel" target="_blank" rel="noopener noreferrer">Shop Rachel's Avon Store</a>
+            <a class="btn btn-ghost" href="#picks">Browse Curated Picks</a>
+          </div>
+        </div>
+        <figure class="hero-media" style="margin:0">
+          <img src="assets/hero-beauty-edit.jpg" width="1200" height="675" alt="Unbranded frosted perfume bottle and amber serum dropper on warm travertine stone with a silk ribbon" fetchpriority="high">
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="how-title" style="padding-top:28px">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">How it works</p>
+          <h2 id="how-title">Browse here. Order with Rachel.</h2>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <div class="num" aria-hidden="true">1</div>
+            <div>
+              <h3>Browse curated picks and guides</h3>
+              <p>Look through categories, product notes and guide ideas on this independent site.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="num" aria-hidden="true">2</div>
+            <div>
+              <h3>Click through to Rachel's store</h3>
+              <p>Product and category links open Rachel Williams's official Avon UK store, with her representative link attached.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="num" aria-hidden="true">3</div>
+            <div>
+              <h3>Avon handles the order</h3>
+              <p>Checkout, delivery and returns are completed on Avon's store. This site does not take payment.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="categories" aria-labelledby="cat-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Shop by category</p>
+          <h2 id="cat-title">Fragrance, skincare and make-up</h2>
+          <p>Each card opens the matching category on Rachel's official Avon UK store.</p>
+        </div>
+        <div class="cards-3">
+          <article class="card">
+            <img src="assets/cat-fragrance.jpg" width="800" height="600" alt="Unbranded clear glass perfume bottle on warm beige linen with a soft botanical shadow" loading="lazy">
+            <div class="card-body">
+              <h3>Fragrance</h3>
+              <p>Everyday eau de parfum and signature scents to browse by mood, from fresh florals to warmer evening notes.</p>
+              <a class="card-link" href="https://www.shopwithmyrep.co.uk/304/fragrance?attach=16530385" target="_blank" rel="noopener noreferrer">Shop fragrance at Rachel's store →</a>
+            </div>
+          </article>
+          <article class="card">
+            <img src="assets/cat-skincare.jpg" width="800" height="600" alt="Unbranded frosted skincare jar and serum dropper on pale stone beside a soft cotton towel" loading="lazy">
+            <div class="card-body">
+              <h3>Skincare</h3>
+              <p>Simple routine staples, including serums and creams, for morning and evening care.</p>
+              <a class="card-link" href="https://www.shopwithmyrep.co.uk/302/skincare?attach=16530385" target="_blank" rel="noopener noreferrer">Shop skincare at Rachel's store →</a>
+            </div>
+          </article>
+          <article class="card">
+            <img src="assets/cat-makeup.jpg" width="800" height="600" alt="Unbranded lip oil wand, neutral eyeshadow palette and soft makeup brush on warm cream marble" loading="lazy">
+            <div class="card-body">
+              <h3>Make-up</h3>
+              <p>Lip oils, mascara and finishing sprays for an easy everyday look.</p>
+              <a class="card-link" href="https://www.shopwithmyrep.co.uk/301/make-up?attach=16530385" target="_blank" rel="noopener noreferrer">Shop make-up at Rachel's store →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="picks" aria-labelledby="picks-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Curated picks</p>
+          <h2 id="picks-title">A short edit of real Avon UK products</h2>
+          <p>These are live product pages on Rachel's store, chosen as familiar everyday options. They are not ranked, rated or priced here. Campaign prices change, so check the current price on her store.</p>
+        </div>
+        <div class="filters" role="group" aria-label="Filter curated picks by category">
+          <button class="filter" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter" type="button" data-filter="fragrance" aria-pressed="false">Fragrance</button>
+          <button class="filter" type="button" data-filter="skincare" aria-pressed="false">Skincare</button>
+          <button class="filter" type="button" data-filter="makeup" aria-pressed="false">Make-Up</button>
+        </div>
+        <div class="picks" id="pick-grid">
+          <article class="card pick" data-cat="fragrance">
+            <span class="tag">Fragrance</span>
+            <h3>Incandessence Eau de Parfum</h3>
+            <p>A floral eau de parfum for anyone who likes a lighter, brighter scent for daytime wear.</p>
+            <p class="price-note">Check current price at Rachel's Avon store</p>
+            <a class="btn btn-primary btn-small" href="https://www.shopwithmyrep.co.uk/product/11369/incandessence-edp?attach=16530385" target="_blank" rel="noopener noreferrer">View at Rachel's Avon store →</a>
+          </article>
+          <article class="card pick" data-cat="fragrance">
+            <span class="tag">Fragrance</span>
+            <h3>Little Black Dress Eau de Parfum</h3>
+            <p>A well-known Avon fragrance name, useful if you are looking for a dressier scent for evenings or occasions.</p>
+            <p class="price-note">Check current price at Rachel's Avon store</p>
+            <a class="btn btn-primary btn-small" href="https://www.shopwithmyrep.co.uk/product/19933/little-black-dress-edp?attach=16530385" target="_blank" rel="noopener noreferrer">View at Rachel's Avon store →</a>
+          </article>
+          <article class="card pick" data-cat="fragrance">
+            <span class="tag">Fragrance</span>
+            <h3>Far Away Eau de Parfum</h3>
+            <p>Another classic Avon eau de parfum, handy to compare alongside other fragrances before you choose.</p>
+            <p class="price-note">Check current price at Rachel's Avon store</p>
+            <a class="btn btn-primary btn-small" href="https://www.shopwithmyrep.co.uk/product/23474/far-away-eau-de-parfum?attach=16530385" target="_blank" rel="noopener noreferrer">View at Rachel's Avon store →</a>
+          </article>
+          <article class="card pick" data-cat="skincare">
+            <span class="tag">Skincare</span>
+            <h3>Anew Skin Renewal Power Serum</h3>
+            <p>A facial serum from the Anew range, suited to a simple routine where you want one treatment step.</p>
+            <p class="price-note">Check current price at Rachel's Avon store</p>
+            <a class="btn btn-primary btn-small" href="https://www.shopwithmyrep.co.uk/product/22811/anew-skin-renewal-power-serum?attach=16530385" target="_blank" rel="noopener noreferrer">View at Rachel's Avon store →</a>
+          </article>
+          <article class="card pick" data-cat="skincare">
+            <span class="tag">Skincare</span>
+            <h3>Anew Hydrate &amp; Plump Serum</h3>
+            <p>A hydrating serum option if your routine is built around moisture rather than a heavier cream.</p>
+            <p class="price-note">Check current price at Rachel's Avon store</p>
+            <a class="btn btn-primary btn-small" href="https://www.shopwithmyrep.co.uk/product/23496/anew-hydrate-plump-serum?attach=16530385" target="_blank" rel="noopener noreferrer">View at Rachel's Avon store →</a>
+          </article>
+          <article class="card pick" data-cat="makeup">
+            <span class="tag">Make-up</span>
+            <h3>Nourishing Lip Oil</h3>
+            <p>A lip oil for a sheer, comfortable finish. The store listing describes it as Avon True Nourishing Lip Oil SPF 12.</p>
+            <p class="price-note">Check current price at Rachel's Avon store</p>
+            <a class="btn btn-primary btn-small" href="https://www.shopwithmyrep.co.uk/product/10062/nourishing-lip-oil?attach=16530385" target="_blank" rel="noopener noreferrer">View at Rachel's Avon store →</a>
+          </article>
+          <article class="card pick" data-cat="makeup">
+            <span class="tag">Make-up</span>
+            <h3>Ultra Volume Mascara</h3>
+            <p>A mascara for adding volume to lashes as part of an everyday make-up look.</p>
+            <p class="price-note">Check current price at Rachel's Avon store</p>
+            <a class="btn btn-primary btn-small" href="https://www.shopwithmyrep.co.uk/product/19545/ultra-volume-mascara?attach=16530385" target="_blank" rel="noopener noreferrer">View at Rachel's Avon store →</a>
+          </article>
+          <article class="card pick" data-cat="makeup">
+            <span class="tag">Make-up</span>
+            <h3>Ultra Colour Shake &amp; Shine Golden Setting Spray</h3>
+            <p>A 100ml setting spray, listed in make-up, for finishing and setting a look.</p>
+            <p class="price-note">Check current price at Rachel's Avon store</p>
+            <a class="btn btn-primary btn-small" href="https://www.shopwithmyrep.co.uk/product/28169/ultra-colour-shake-shine-golden-setting-spray-100ml?attach=16530385" target="_blank" rel="noopener noreferrer">View at Rachel's Avon store →</a>
+          </article>
+        </div>
+        <p class="fine" id="filter-status" aria-live="polite" style="margin-top:14px">Showing all 8 picks.</p>
+      </div>
+    </section>
+
+    <section class="section" id="guides" aria-labelledby="guides-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Beauty guides</p>
+          <h2 id="guides-title">Guide ideas for search traffic</h2>
+          <p>These are sample guide previews, showing the kind of helpful articles an independent site could publish. They are not full articles yet. Each one points shoppers to the relevant category on Rachel's store.</p>
+        </div>
+        <div class="guides">
+          <article class="card guide">
+            <p class="meta">Fragrance guide</p>
+            <h3>Long-Lasting Everyday Fragrances Under £20</h3>
+            <p>A future guide could compare lighter daytime scents and explain how to choose an everyday eau de parfum, without quoting prices that change between campaigns.</p>
+            <a class="card-link" href="https://www.shopwithmyrep.co.uk/304/fragrance?attach=16530385" target="_blank" rel="noopener noreferrer">Browse fragrance at Rachel's store →</a>
+          </article>
+          <article class="card guide">
+            <p class="meta">Skincare guide</p>
+            <h3>Simple Skincare Routines for Mature Skin</h3>
+            <p>A future guide could walk through a short morning and evening routine, and point readers to serums and creams on Rachel's skincare pages.</p>
+            <a class="card-link" href="https://www.shopwithmyrep.co.uk/302/skincare?attach=16530385" target="_blank" rel="noopener noreferrer">Browse skincare at Rachel's store →</a>
+          </article>
+          <article class="card guide">
+            <p class="meta">Gifting guide</p>
+            <h3>Thoughtful Beauty Gift Sets Under £25</h3>
+            <p>A future guide could suggest gift ideas across fragrance, skincare and make-up, then send readers to Rachel's store to see what is currently available.</p>
+            <a class="card-link" href="https://www.shopwithmyrep.co.uk/avon/rachel" target="_blank" rel="noopener noreferrer">See Rachel's Avon store →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="rachel" aria-labelledby="rachel-title">
+      <div class="wrap">
+        <div class="about">
+          <div class="monogram" aria-hidden="true">RW</div>
+          <div>
+            <p class="kicker">About your independent representative</p>
+            <h2 id="rachel-title">Rachel Williams</h2>
+            <p>The Beauty Edit is an independent site connected with Rachel Williams, an Avon UK representative. It is not the official Avon website, and it is not run by Avon.</p>
+            <p>Orders placed through any shop link on this site go through Rachel's official Avon UK store. Payment, delivery and returns are handled there. This page is a private sample, so it does not collect orders itself.</p>
+            <a class="btn btn-primary" href="https://www.shopwithmyrep.co.uk/avon/rachel" target="_blank" rel="noopener noreferrer">Visit Rachel's Avon store</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="offers" aria-labelledby="offers-title">
+      <div class="wrap">
+        <div class="signup">
+          <p class="kicker" style="color:#F3E8E9">Campaign offers</p>
+          <h2 id="offers-title">Get notified when new Avon UK campaign offers go live</h2>
+          <p>Sample preview only. This form does not send or store your email address, and nothing is signed up to a mailing list.</p>
+          <form id="offer-form" novalidate>
+            <div class="field">
+              <label for="email">Email address</label>
+              <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+            </div>
+            <button class="btn btn-primary" type="submit">Notify me</button>
+            <label class="consent">
+              <input id="consent" name="consent" type="checkbox" required>
+              <span>I agree to receive occasional emails about new Avon UK campaign offers. I can unsubscribe at any time. This sample does not save my details. See the note below on UK GDPR.</span>
+            </label>
+            <p class="form-note">UK GDPR: a live version would only email people who opt in, explain who holds the data, and offer an easy way to unsubscribe. This demo confirmation stays in your browser.</p>
+            <div class="confirm" id="confirm" role="status"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <a class="logo" href="#top">The Beauty <span>Edit</span></a>
+          <p class="fine">Independently operated · Not the official Avon website · Orders are completed on Rachel Williams's official Avon UK store</p>
+        </div>
+        <nav class="foot-links" aria-label="Footer">
+          <a href="#categories">Categories</a>
+          <a href="#picks">Curated Picks</a>
+          <a href="#guides">Beauty Guides</a>
+          <a href="#rachel">About Rachel</a>
+          <a href="https://www.shopwithmyrep.co.uk/avon/rachel" target="_blank" rel="noopener noreferrer">Rachel's Avon store</a>
+        </nav>
+      </div>
+      <p class="credit">Sample concept built by The Website Showroom. Private preview, not for search indexing.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var menuBtn = document.querySelector(".menu-btn");
+      var panel = document.getElementById("mobile-menu");
+      menuBtn.addEventListener("click", function () {
+        var open = panel.classList.toggle("open");
+        menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      });
+      panel.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () {
+          panel.classList.remove("open");
+          menuBtn.setAttribute("aria-expanded", "false");
+          menuBtn.setAttribute("aria-label", "Open menu");
+        });
+      });
+
+      var buttons = document.querySelectorAll(".filter");
+      var picks = document.querySelectorAll(".pick");
+      var status = document.getElementById("filter-status");
+      buttons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var filter = btn.getAttribute("data-filter");
+          buttons.forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+          var shown = 0;
+          picks.forEach(function (card) {
+            var match = filter === "all" || card.getAttribute("data-cat") === filter;
+            card.hidden = !match;
+            if (match) shown += 1;
+          });
+          var label = filter === "all" ? "all" : btn.textContent;
+          status.textContent = "Showing " + shown + " " + (filter === "all" ? "picks." : label + " pick" + (shown === 1 ? "." : "s."));
+        });
+      });
+
+      var form = document.getElementById("offer-form");
+      var confirmBox = document.getElementById("confirm");
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var email = document.getElementById("email");
+        var consent = document.getElementById("consent");
+        confirmBox.classList.add("show");
+        if (!email.value || !email.checkValidity()) {
+          confirmBox.textContent = "Please enter a valid email address. This is a sample preview, so nothing will be sent.";
+          email.focus();
+          return;
+        }
+        if (!consent.checked) {
+          confirmBox.textContent = "Please tick the consent box if you would like offer emails. This is a sample preview, so nothing will be sent.";
+          consent.focus();
+          return;
+        }
+        confirmBox.textContent = "Thanks. This is a sample preview, so your email has not been sent or saved, and you have not been added to a mailing list.";
+        form.reset();
+      });
+    })();
+  </script>
+</body>
+</html>
