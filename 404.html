@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found — The Website Showroom</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0f1d3a">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f1d3a'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #eef1f6;
+      --bg-accent: #dde4f0;
+      --navy: #0f1d3a;
+      --ink: #14203a;
+      --muted: #5a6578;
+      --card: #ffffff;
+      --focus: #2f5bd3;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      font-family: var(--font);
+      font-size: 16px;
+      line-height: 1.55;
+      color: var(--ink);
+      background:
+        radial-gradient(1100px 520px at 50% -180px, var(--bg-accent) 0%, rgba(221, 228, 240, 0) 70%),
+        var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+    .topbar { padding: 18px 20px 0; display: flex; justify-content: center; }
+    .brand {
+      display: inline-flex; align-items: center; gap: 10px;
+      color: var(--navy); font-weight: 650; font-size: 15px;
+      letter-spacing: -0.01em; text-decoration: none;
+    }
+    .brand-mark { display: inline-flex; color: var(--navy); }
+    .brand:hover span:last-child { text-decoration: underline; text-underline-offset: 3px; }
+    .page { flex: 1; display: flex; align-items: flex-start; justify-content: center; padding: 20px 16px 28px; }
+    .card {
+      width: 100%; max-width: 520px;
+      background: var(--card);
+      border: 1px solid rgba(15, 29, 58, 0.06);
+      border-radius: 20px;
+      box-shadow: 0 1px 2px rgba(15, 29, 58, 0.05), 0 18px 40px -18px rgba(15, 29, 58, 0.22);
+      padding: 28px 22px 24px;
+    }
+    .eyebrow {
+      margin: 0 0 8px; font-size: 12.5px; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase; color: var(--focus);
+    }
+    h1 {
+      margin: 0 0 10px; font-size: clamp(28px, 7.5vw, 36px);
+      line-height: 1.15; letter-spacing: -0.025em; color: var(--navy);
+    }
+    .sub { margin: 0 0 24px; color: var(--muted); font-size: 16px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 48px; padding: 12px 18px; border-radius: 12px;
+      font-weight: 650; text-decoration: none; text-align: center;
+    }
+    .button-primary { background: var(--navy); color: #fff; }
+    .button-primary:hover { background: #1b3160; }
+    .button-secondary { background: #fff; color: var(--navy); border: 1.5px solid #b9c2d1; }
+    .button-secondary:hover { border-color: var(--navy); }
+    a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+    .footer { padding: 0 20px 24px; text-align: center; font-size: 14px; color: var(--muted); }
+    .footer a { color: var(--navy); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="https://thewebsiteshowroom.co.uk/" aria-label="The Website Showroom home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="28" height="28"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M9 16.5l4.5 4.5L23 11.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span>The Website Showroom</span>
+    </a>
+  </header>
+
+  <main class="page">
+    <section class="card" aria-labelledby="notfound-title">
+      <p class="eyebrow">Error 404</p>
+      <h1 id="notfound-title">Page not found</h1>
+      <p class="sub">Sorry, the page you are looking for cannot be found. It may have been moved or the address may have been mistyped.</p>
+      <div class="actions">
+        <a class="button button-primary" href="https://demos.thewebsiteshowroom.co.uk/start/">Build a site for me</a>
+        <a class="button button-secondary" href="https://thewebsiteshowroom.co.uk/">Go to The Website Showroom</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a href="https://thewebsiteshowroom.co.uk/">thewebsiteshowroom.co.uk</a> <span aria-hidden="true">·</span> <a href="https://thewebsiteshowroom.co.uk/data-handling-information/">Privacy &amp; cookies</a>
+  </footer>
+</body>
+</html>
